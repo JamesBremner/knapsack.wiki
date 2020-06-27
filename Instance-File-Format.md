@@ -12,3 +12,7 @@ The file is a space delimited text file with 6 columns.  The lines can be in any
 6 | ID of timber<br> string with no spaces
 
 The dimensions can be at any scale and in any units, so long as every line uses the same scale and units.
+
+Although columns 2,3,4 are labelled L,W,H the dimensions may be entered in any order.
+
+It is OK to have several lines with the same contents.
