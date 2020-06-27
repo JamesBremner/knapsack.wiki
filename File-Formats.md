@@ -43,13 +43,14 @@ The file is a space delimited text file with 4 columns.
 3 | (a) order id<br> (b) L,W or H dimension orthogonal to cut<br> L is greatest dimension, H is least dimension
 4 | (a) reserved <br> (b)location along orthogonal dimension
 
-Example ( allocation only )
+Example
 
 ```
-a 337737 7352
-a 299493 7352
-a 299493 7352
-a 337737 7352
-a 299493 7352
-a 359998 3599
+a i2 02
+a i2 02
+a i2 o1
+a i2 o1
+a i2 o1
+c i2 H 1000
+c i2 H 1500
 ```
