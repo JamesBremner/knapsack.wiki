@@ -34,25 +34,47 @@ d 12000 1500 9500 2 337737
 
 This file specifies how the order timbers are to be cut from the inventory timbers.
 
-The file is a space delimited text file with 5 columns.
+The file is a space delimited text file.  There are three line formats
+
+## order allocated to stock
 
 | column | description
 |---|---|
-1 | a for allocation<br> c for cut
+1 | a for allocation
 2 | inventory id
-3 | (a) order id<br> (b) L,W or H dimension orthogonal to cut<br> L is greatest dimension, H is least dimension
-4 | (a) reserved <br> (b)location along orthogonal dimension
-5 | (a) reserved <br> (b)location along H dimension
+3 | order id
+
+## cut
+
+| column | description
+|---|---|
+1 | c for cut
+2 | inventory id
+3 | L,W or H dimension orthogonal to cut<br> L is greatest dimension, H is least dimension
+4 | location along orthogonal dimension
+5 | location along H dimension
+
+## unpacked 
+
+There was no suitable stock available for these orders
+
+| column | description
+|---|---|
+1 | u for unpacked
+2 | order id
+
 
 Example
 
 ```
-a i222 o1
-a i222 o1
-a i222 o1
-a i222 o1
-c i222 H 1000 1000
-c i222 L 2000 0
-c i222 L 4000 0
-c i222 L 2000 1000
+a i1 o1
+a i1 o1:2
+a i1 o1:3
+a i1 o1:4
+a i1:2 o1:4
+c i1 L 2000 0
+c i1 L 4000 0
+c i1:2 L 2000 0
 ```
+
+Note o1:2 means the second copy of the timber specified with ID of o1 and a demand count of 2 or more.
