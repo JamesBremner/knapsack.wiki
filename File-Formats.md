@@ -34,7 +34,7 @@ d 12000 1500 9500 2 337737
 
 This file specifies how the order timbers are to be cut from the inventory timbers.
 
-The file is a space delimited text file with 4 columns.
+The file is a space delimited text file with 5 columns.
 
 | column | description
 |---|---|
@@ -42,15 +42,17 @@ The file is a space delimited text file with 4 columns.
 2 | inventory id
 3 | (a) order id<br> (b) L,W or H dimension orthogonal to cut<br> L is greatest dimension, H is least dimension
 4 | (a) reserved <br> (b)location along orthogonal dimension
+5 | (a) reserved <br> (b)location along H dimension
 
 Example
 
 ```
-a i2 02
-a i2 02
-a i2 o1
-a i2 o1
-a i2 o1
-c i2 H 1000
-c i2 H 1500
+a i222 o1
+a i222 o1
+a i222 o1
+a i222 o1
+c i222 H 1000 1000
+c i222 L 2000 0
+c i222 L 4000 0
+c i222 L 2000 1000
 ```
