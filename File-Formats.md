@@ -63,18 +63,42 @@ There was no suitable stock available for these orders
 1 | u for unpacked
 2 | order id
 
+## depleted inventory
 
-Example
+| Column | Description
+|---|---|
+1 | i for inventory
+2 | Length of timber
+3 | Width of timber
+4 | Height of timber
+5 | Count is always 1
+6 | ID of timber<br> string with no spaces
+
+Currently the depleted inventory contains unused stock and the remaining part of used stock i.e levels that have not been cut
+
+## wastage
+
+| Column | Description
+|---|---|
+1 | w for wastage
+2 | volume of stock timber wasted
+
+Currently, levels are cut from stock and the remaining stock height is adjusted then returned to the inventory.
+The remainder of cut levels are discarded and added to the wasted volume.
+
+## Example
 
 ```
 a i1 o1
 a i1 o1:2
 a i1 o1:3
 a i1 o1:4
-a i1:2 o1:4
-c i1 L 2000 0
-c i1 L 4000 0
-c i1:2 L 2000 0
+c i1 H 200 200
+c i1 W 300 0
+c i1 L 500 0
+c i1 L 1000 0
+i 1050 600 20 1 i1
+w 6000000
 ```
 
 Note o1:2 means the second copy of the timber specified with ID of o1 and a demand count of 2 or more.
